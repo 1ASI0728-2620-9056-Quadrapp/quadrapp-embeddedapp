@@ -1,0 +1,3 @@
+# Wokwi browser libraries
+ArduinoJson
+LiquidCrystal I2C

@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+.idea/
+cmake-build-*/
+src/Secrets.h

@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "author": "Quadrapp",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 200,
+      "left": 360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 480,
+      "left": 260,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "space1",
+      "top": -60,
+      "left": 0,
+      "attrs": {
+        "distance": "300"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label1",
+      "top": -95,
+      "left": 20,
+      "attrs": {
+        "text": "demo-ss-n1-01"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green1",
+      "top": 40,
+      "left": 30,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgreen1",
+      "top": 110,
+      "left": 20,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red1",
+      "top": 40,
+      "left": 90,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rred1",
+      "top": 110,
+      "left": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "space2",
+      "top": -60,
+      "left": 230,
+      "attrs": {
+        "distance": "300"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label2",
+      "top": -95,
+      "left": 250,
+      "attrs": {
+        "text": "demo-ss-n1-02"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green2",
+      "top": 40,
+      "left": 260,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgreen2",
+      "top": 110,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red2",
+      "top": 40,
+      "left": 320,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rred2",
+      "top": 110,
+      "left": 320,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "space3",
+      "top": -60,
+      "left": 460,
+      "attrs": {
+        "distance": "300"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label3",
+      "top": -95,
+      "left": 480,
+      "attrs": {
+        "text": "demo-ss-n1-03"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green3",
+      "top": 40,
+      "left": 490,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgreen3",
+      "top": 110,
+      "left": 480,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red3",
+      "top": 40,
+      "left": 550,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rred3",
+      "top": 110,
+      "left": 550,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "space4",
+      "top": -60,
+      "left": 690,
+      "attrs": {
+        "distance": "300"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "label4",
+      "top": -95,
+      "left": 710,
+      "attrs": {
+        "text": "demo-ss-n1-04"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green4",
+      "top": 40,
+      "left": 720,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgreen4",
+      "top": 110,
+      "left": 710,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red4",
+      "top": 40,
+      "left": 780,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rred4",
+      "top": 110,
+      "left": 780,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "passIn",
+      "top": 240,
+      "left": 40,
+      "attrs": {
+        "delayTime": "1",
+        "inhibitTime": "0.2",
+        "retrigger": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelpassIn",
+      "top": 215,
+      "left": 40,
+      "attrs": {
+        "text": "demo-ps-01 entrada"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "passOut",
+      "top": 240,
+      "left": 640,
+      "attrs": {
+        "delayTime": "1",
+        "inhibitTime": "0.2",
+        "retrigger": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelpassOut",
+      "top": 215,
+      "left": 640,
+      "attrs": {
+        "text": "demo-ps-02 salida"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["esp:5V", "lcd:VCC", "red", []],
+    ["esp:GND.1", "lcd:GND", "black", []],
+    ["esp:21", "lcd:SDA", "green", []],
+    ["esp:22", "lcd:SCL", "blue", []],
+    ["esp:5V", "space1:VCC", "red", []],
+    ["esp:GND.1", "space1:GND", "black", []],
+    ["esp:13", "space1:TRIG", "purple", []],
+    ["esp:34", "space1:ECHO", "orange", []],
+    ["esp:16", "rgreen1:1", "green", []],
+    ["rgreen1:2", "green1:A", "green", []],
+    ["green1:C", "esp:GND.2", "black", []],
+    ["esp:4", "rred1:1", "red", []],
+    ["rred1:2", "red1:A", "red", []],
+    ["red1:C", "esp:GND.2", "black", []],
+    ["esp:5V", "space2:VCC", "red", []],
+    ["esp:GND.1", "space2:GND", "black", []],
+    ["esp:14", "space2:TRIG", "purple", []],
+    ["esp:35", "space2:ECHO", "orange", []],
+    ["esp:17", "rgreen2:1", "green", []],
+    ["rgreen2:2", "green2:A", "green", []],
+    ["green2:C", "esp:GND.2", "black", []],
+    ["esp:5", "rred2:1", "red", []],
+    ["rred2:2", "red2:A", "red", []],
+    ["red2:C", "esp:GND.2", "black", []],
+    ["esp:5V", "space3:VCC", "red", []],
+    ["esp:GND.1", "space3:GND", "black", []],
+    ["esp:27", "space3:TRIG", "purple", []],
+    ["esp:32", "space3:ECHO", "orange", []],
+    ["esp:18", "rgreen3:1", "green", []],
+    ["rgreen3:2", "green3:A", "green", []],
+    ["green3:C", "esp:GND.2", "black", []],
+    ["esp:23", "rred3:1", "red", []],
+    ["rred3:2", "red3:A", "red", []],
+    ["red3:C", "esp:GND.2", "black", []],
+    ["esp:5V", "space4:VCC", "red", []],
+    ["esp:GND.1", "space4:GND", "black", []],
+    ["esp:26", "space4:TRIG", "purple", []],
+    ["esp:33", "space4:ECHO", "orange", []],
+    ["esp:19", "rgreen4:1", "green", []],
+    ["rgreen4:2", "green4:A", "green", []],
+    ["green4:C", "esp:GND.2", "black", []],
+    ["esp:25", "rred4:1", "red", []],
+    ["rred4:2", "red4:A", "red", []],
+    ["red4:C", "esp:GND.2", "black", []],
+    ["esp:5V", "passIn:VCC", "red", []],
+    ["esp:GND.3", "passIn:GND", "black", []],
+    ["esp:VP", "passIn:OUT", "gold", []],
+    ["esp:5V", "passOut:VCC", "red", []],
+    ["esp:GND.3", "passOut:GND", "black", []],
+    ["esp:VN", "passOut:OUT", "gold", []]
+  ],
+  "dependencies": {}
+}
