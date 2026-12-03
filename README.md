@@ -34,6 +34,29 @@ ESP32 in Wokwi  --HTTP-->  edge  --HTTP-->  backend
 
 For the browser (wokwi.com), upload the files of `src/`, `diagram.json` and `libraries.txt`, and use an `https://` URL.
 
+## Several nodes
+
+A parking lot has several sensor nodes, each one covering a row, and all of them report to the same edge.
+Every copy of the Wokwi project has the same circuit; `NODE_ID` in `src/Secrets.h` picks the spaces it covers:
+
+| NODE_ID | Spaces | Pass sensors |
+|---|---|---|
+| 1 (default) | `demo-ss-n1-01` .. `demo-ss-n1-04` | `demo-ps-01` (IN), `demo-ps-02` (OUT) |
+| 2 | `demo-ss-n1-05` .. `demo-ss-n1-08` | none (the PIRs are ignored, so entries are not counted twice) |
+| 3 | `demo-ss-c1-01` .. `demo-ss-c1-04` | none |
+
+To add a node in Wokwi: open the project, **Save a copy**, and in the copy's `src/Secrets.h` write:
+
+```c
+#define EDGE_API_KEY "<edge device key>"
+#define NODE_ID 2
+```
+
+The edge emulator on the EC2 (`deploy/` of quadrapp-backend, profile `edge`) covers the remaining spaces of the
+demo lot, so the app shows a full parking lot even when no Wokwi node is running.
+
+Check the node identities without an ESP32: `sh test/run.sh`.
+
 ## Behavior
 
 - Spaces are sampled every 2 s; an ultrasonic sensor without echo sends nothing and its LEDs go off.

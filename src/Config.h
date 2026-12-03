@@ -5,7 +5,7 @@
  * Network, sensor identities and pins of the node.
  *
  * To change the edge URL or the key without committing them, create src/Secrets.h (ignored by
- * git) and #define EDGE_URL, EDGE_API_KEY, WIFI_SSID or WIFI_PASSWORD there.
+ * git) and #define EDGE_URL, EDGE_API_KEY, WIFI_SSID, WIFI_PASSWORD or NODE_ID there.
  */
 
 #if __has_include("Secrets.h")
@@ -44,19 +44,32 @@ struct PassConfig {
     int pin;
 };
 
+// Every copy of the Wokwi project has the same circuit; NODE_ID (in src/Secrets.h) picks which
+// four spaces of the demo parking lot it covers. Only node 1 reports the entrance pass sensors,
+// so a vehicle entering is not counted twice. The edge emulator covers the remaining spaces.
+#ifndef NODE_ID
+#define NODE_ID 1
+#endif
+static_assert(NODE_ID >= 1 && NODE_ID <= 3, "NODE_ID must be 1, 2 or 3");
+
 constexpr int SPACE_COUNT = 4;
+constexpr const char* SPACE_IDS[3][SPACE_COUNT] = {
+    {"demo-ss-n1-01", "demo-ss-n1-02", "demo-ss-n1-03", "demo-ss-n1-04"},  // node 1
+    {"demo-ss-n1-05", "demo-ss-n1-06", "demo-ss-n1-07", "demo-ss-n1-08"},  // node 2
+    {"demo-ss-c1-01", "demo-ss-c1-02", "demo-ss-c1-03", "demo-ss-c1-04"},  // node 3
+};
 constexpr SpaceConfig SPACES[SPACE_COUNT] = {
-    {"demo-ss-n1-01", 13, 34, 16, 4},
-    {"demo-ss-n1-02", 14, 35, 17, 5},
-    {"demo-ss-n1-03", 27, 32, 18, 23},
-    {"demo-ss-n1-04", 26, 33, 19, 25},
+    {SPACE_IDS[NODE_ID - 1][0], 13, 34, 16, 4},
+    {SPACE_IDS[NODE_ID - 1][1], 14, 35, 17, 5},
+    {SPACE_IDS[NODE_ID - 1][2], 27, 32, 18, 23},
+    {SPACE_IDS[NODE_ID - 1][3], 26, 33, 19, 25},
 };
 
-constexpr int PASS_COUNT = 2;
-constexpr PassConfig PASSES[PASS_COUNT] = {
+constexpr PassConfig PASSES[2] = {
     {"demo-ps-01", "IN", 36},   // VP
     {"demo-ps-02", "OUT", 39},  // VN
 };
+constexpr int PASS_COUNT = NODE_ID == 1 ? 2 : 0;
 
 constexpr int LCD_SDA = 21;
 constexpr int LCD_SCL = 22;
