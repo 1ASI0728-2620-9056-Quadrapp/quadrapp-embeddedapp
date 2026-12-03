@@ -26,10 +26,11 @@ ESP32 in Wokwi  --HTTP-->  edge  --HTTP-->  backend
 
 `EDGE_URL` and `EDGE_API_KEY` are in `src/Config.h`; override them in `src/Secrets.h` (ignored by git).
 
-- **Edge on this computer:** `http://host.wokwi.internal:5001/api/v1/sensor-readings` (default). It needs the
-  Wokwi Private Gateway (F1 > **Enable Private Wokwi IoT Gateway**), which Wokwi documents as a paid feature.
-- **Otherwise:** expose the edge with a tunnel or a deployment and use its `https://` URL. Change the
-  development keys of the edge first.
+- **Deployed edge (default URL):** `https://edge.54-198-188-252.sslip.io/api/v1/sensor-readings`, the edge that runs on
+  the Quadrapp EC2 behind Caddy and publishes to the backend over MQTT. Works from wokwi.com without any gateway. Ask
+  the team for its device key and define `EDGE_API_KEY` in `src/Secrets.h` (never commit it).
+- **Edge on this computer:** `http://host.wokwi.internal:5001/api/v1/sensor-readings` with the edge's development key
+  `dev-device-key`. It needs the Wokwi Private Gateway (F1 > **Enable Private Wokwi IoT Gateway**), a paid feature.
 
 For the browser (wokwi.com), upload the files of `src/`, `diagram.json` and `libraries.txt`, and use an `https://` URL.
 

@@ -18,12 +18,12 @@
 #ifndef WIFI_PASSWORD
 #define WIFI_PASSWORD ""
 #endif
-// Edge on this computer (needs the Wokwi Private Gateway). For a tunnel or a deployment use
-// https://<host>/api/v1/sensor-readings. Never localhost: that is the ESP32 itself.
+// Public edge deployed on the Quadrapp EC2 (behind Caddy). For a local edge use
+// http://host.wokwi.internal:5001/api/v1/sensor-readings (Wokwi Private Gateway), never localhost.
 #ifndef EDGE_URL
-#define EDGE_URL "http://host.wokwi.internal:5001/api/v1/sensor-readings"
+#define EDGE_URL "https://edge.54-198-188-252.sslip.io/api/v1/sensor-readings"
 #endif
-// Must match EDGE_DEVICE_API_KEY of the edge; this is its development default.
+// Must match EDGE_DEVICE_API_KEY of the edge. The deployed edge uses its own key: define it in src/Secrets.h.
 #ifndef EDGE_API_KEY
 #define EDGE_API_KEY "dev-device-key"
 #endif
