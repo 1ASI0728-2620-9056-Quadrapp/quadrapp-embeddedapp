@@ -34,7 +34,7 @@ void QuadrappDevice::begin() {
         Serial.println("[node] not enough memory; restarting");
         ESP.restart();
     }
-    Serial.printf("[node] %d space and %d pass sensors -> %s\n", config::SPACE_COUNT, config::PASS_COUNT, EDGE_URL);
+    Serial.printf("[node %d] %d space and %d pass sensors -> %s\n", NODE_ID, config::SPACE_COUNT, config::PASS_COUNT, EDGE_URL);
 }
 
 void QuadrappDevice::update() {
